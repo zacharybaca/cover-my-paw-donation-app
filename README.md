@@ -1,7 +1,13 @@
 # CoverMyPaw
 
+<p align="center">
+  <img src="client/public/cover_my_paw_logo_enhanced.png" alt="CoverMyPaw logo" width="360" />
+</p>
+
 > **Because no pet should wait on a bill.**  
 > A full-stack MERN crowdfunding application dedicated to helping pet owners cover emergency and essential veterinary medical bills through verified fundraising campaigns.
+
+Place the supplied logo image at `client/public/cover_my_paw_logo_enhanced.png` for it to appear above.
 
 ---
 
@@ -51,71 +57,62 @@ cover-my-paw/
 │   ├── public/                     # Static assets & brand iconography
 │   ├── src/
 │   │   ├── components/             # Reusable UI widgets
-│   │   │   ├── CampaignCard.jsx    # Feed card displaying pet photo & progress
-│   │   │   ├── DonationModal.jsx   # Stripe Elements checkout dialog & tip selector
-│   │   │   ├── Footer.jsx          # Mission statement & platform links
-│   │   │   ├── Navbar.jsx          # Header, navigation & session management
-│   │   │   ├── ProgressBar.jsx     # Visual funding meter (raised vs target)
-│   │   │   ├── ProtectedRoute.jsx  # Role-based route guard component
-│   │   │   └── ReceiptUploader.jsx # Drag-and-drop veterinary invoice uploader
-│   │   ├── context/                # Global React context state
-│   │   │   ├── AuthContext.jsx     # User session & authentication state
-│   │   │   └── ToastContext.jsx    # Real-time toast notification system
-│   │   ├── layouts/                # Layout wrappers (MainLayout, AdminLayout)
-│   │   ├── pages/                  # Route view components
-│   │   │   ├── AdminPortal.jsx     # Bill verification queue & split-screen viewer
-│   │   │   ├── CampaignDetail.jsx  # Single campaign story & donation stream
-│   │   │   ├── CreateCampaign.jsx  # Multi-step pet bio & bill upload form
-│   │   │   ├── Explore.jsx         # Searchable, filterable campaign discovery feed
-│   │   │   ├── Home.jsx            # Landing page with urgent pet cases
-│   │   │   ├── Login.jsx           # User authentication form
-│   │   │   ├── Register.jsx        # Account registration form
-│   │   │   └── UserDashboard.jsx   # Pet owner campaign management view
+│   │   │   ├── CampaignCard.jsx    # Campaign feed card and funding summary
+│   │   │   ├── DonationModal.jsx   # Stripe Elements donation flow
+│   │   │   ├── Footer.jsx          # Mission statement and platform links
+│   │   │   ├── Navbar.jsx          # Navigation and session controls
+│   │   │   ├── ProgressBar.jsx     # Funding progress display
+│   │   │   ├── ProtectedRoute.jsx  # Authentication and role route guard
+│   │   │   ├── ReceiptModal.jsx    # Invoice preview dialog
+│   │   │   └── ReceiptUploader.jsx # Veterinary invoice upload control
+│   │   ├── context/                # Authentication and UI state providers
+│   │   │   ├── AuthContext.jsx
+│   │   │   └── ToastContext.jsx
+│   │   ├── hooks/                  # Shared client hooks
+│   │   │   ├── useAuth.js
+│   │   │   └── useToast.js
+│   │   ├── layouts/                # Main and administrator page layouts
+│   │   │   ├── AdminLayout.jsx
+│   │   │   └── MainLayout.jsx
+│   │   ├── pages/                  # Page-level route views
+│   │   │   ├── AdminPortal.jsx     # Administrator verification queue
+│   │   │   ├── CampaignDetail.jsx
+│   │   │   ├── ConnectReauth.jsx
+│   │   │   ├── ConnectReturn.jsx
+│   │   │   ├── CreateCampaign.jsx
+│   │   │   ├── Explore.jsx
+│   │   │   ├── Home.jsx
+│   │   │   ├── Login.jsx
+│   │   │   ├── Register.jsx
+│   │   │   └── UserDashboard.jsx
 │   │   ├── services/
-│   │   │   ├── api.js              # Axios instance configured with withCredentials
-│   │   │   └── stripe.js           # Stripe client singleton loader
-│   │   ├── App.jsx                 # Top-level router definition
-│   │   └── main.jsx                # DOM mounting & context provider root
+│   │   │   ├── api.js              # Existing shared API client
+│   │   │   └── stripe.js           # Stripe.js singleton loader
+│   │   ├── styles/                 # Existing global styles and brand tokens
+│   │   ├── App.jsx                 # Top-level route tree
+│   │   └── main.jsx                # React DOM entry point
 │   ├── index.html                  # HTML entry point with meta viewport
 │   ├── package.json                # Frontend dependencies & Vite scripts
-│   └── tailwind.config.js          # Brand palette: Navy (#1B365D), Orange (#EA580C)
+│   └── vite.config.js
 │
 ├── server/                         # Backend API workspace (Express + Node.js)
-│   ├── config/
-│   │   ├── cloudinary.js           # Cloudinary SDK credentials & storage engine
-│   │   └── db.js                   # Mongoose connection pool & reconnect handler
-│   ├── controllers/
-│   │   ├── adminController.js      # Queue queries & invoice verification actions
-│   │   ├── authController.js       # Register, login, logout, profile handlers
-│   │   ├── campaignController.js   # Campaign CRUD & filtering handlers
-│   │   ├── donationController.js   # PaymentIntent creation & donation history
-│   │   ├── uploadController.js     # Multer file ingestion & Cloudinary dispatch
-│   │   └── webhookController.js    # Raw-body Stripe webhook handler & atomic updates
-│   ├── middleware/
-│   │   ├── authMiddleware.js       # HTTP-only cookie JWT verification
-│   │   ├── errorMiddleware.js      # Centralized error handler & status normalization
-│   │   ├── rbacMiddleware.js       # Role authorization & campaign ownership guards
-│   │   └── uploadMiddleware.js     # Multer file filter (PDF/JPG/PNG <= 5MB)
-│   ├── models/
-│   │   ├── Campaign.js             # Pet bio, goal, raised balance, clinic & status
-│   │   ├── Donation.js             # Immutable transaction ledger & intent ID
-│   │   ├── EmailLog.js             # Webhook email deduplication ledger
-│   │   ├── ProcessedEvent.js       # Stripe webhook event idempotency ledger
-│   │   ├── User.js                 # User credentials, bcrypt hash & RBAC role
-│   │   └── Verification.js         # Invoice document URL, clinic data & audit status
-│   ├── routes/
-│   │   ├── adminRoutes.js          # /api/admin endpoints
-│   │   ├── authRoutes.js           # /api/auth endpoints
-│   │   ├── campaignRoutes.js       # /api/campaigns endpoints
-│   │   ├── donationRoutes.js       # /api/donations endpoints
-│   │   └── webhookRoutes.js        # /api/webhooks/stripe (raw-body handler)
-│   ├── services/
-│   │   └── emailService.js         # Nodemailer pooled transporter & dispatch
-│   ├── templates/
-│   │   ├── donorReceiptTemplate.js # Branded HTML donation tax receipt
-│   │   └── ownerAlertTemplate.js   # Real-time donor pledge alert for owners
+│   └── src/
+│       ├── config/
+│       │   ├── cloudinary.js       # Cloudinary connection configuration
+│       │   └── db.js               # Existing MongoDB connection
+│       ├── controllers/            # Auth, campaign, donation, admin, upload, Connect
+│       ├── middleware/             # Auth, RBAC, uploads, error and not-found handlers
+│       ├── models/                 # User, Campaign, Verification, Donation,
+│       │                           # ProcessedEvent, EmailLog
+│       ├── routes/                 # REST endpoints and Stripe webhook route
+│       ├── services/               # Stripe and transactional email services
+│       ├── templates/              # Donor receipt, owner alert and milestone emails
+│       ├── utils/
+│       │   └── seedDatabase.js     # Development fixture entry point
+│       ├── app.js                  # Existing Express application
+│       └── server.js               # Existing server entry point
 │   ├── package.json                # Backend dependencies & start scripts
-│   └── server.js                   # Express initialization & middleware pipeline
+│   └── .env.example                # Private server configuration template
 │
 ├── .gitignore                      # Excludes node_modules, build outputs, environment files
 ├── package.json                    # Monorepo runner orchestrating server & client
@@ -165,6 +162,8 @@ cover-my-paw/
 
 ## Configuration Guide
 The application relies on standard configuration files (.env) located in both client and server directories for database connectivity, payment APIs, media storage, and email dispatch.
+
+Copy `client/.env.example` to `client/.env` and `server/.env.example` to `server/.env`. Keep server secrets private and use Stripe test keys during development.
 
 ---
 
