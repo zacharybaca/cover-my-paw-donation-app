@@ -9,7 +9,9 @@ async function startServer() {
   await connectDB();
 
   const server = app.listen(PORT, () => {
-    console.log(`[API] Server running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`);
+    console.log(
+      `[API] Server running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`
+    );
   });
 
   const shutdown = async (signal) => {
