@@ -1,13 +1,8 @@
 import { useState } from 'react';
-import { FetchDataContext } from './FetcherContext.jsx';
+import { FetchDataContext } from './FetchDataContext.jsx';
 
 export const FetchDataProvider = ({ children }) => {
   const [isLoaded, setIsLoaded] = useState(false);
-
-  // Dynamic backend URL routing based on environment
-  const backendUrl = import.meta.env.PROD
-    ? import.meta.env.VITE_BACKEND_URL || '' // Production: Use env var, or fallback to relative path
-    : import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000'; // Local: Use env var, or fallback to localhost
 
   const fetcher = async (url, options = {}, fallbackError = 'An error occurred.') => {
     // 1. Construct final URL
