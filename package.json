@@ -1,23 +1,32 @@
 {
-  "name": "mern-starter-template",
+  "name": "cover-my-paw",
   "version": "1.0.0",
   "private": true,
   "workspaces": [
     "client",
     "server"
   ],
-  "description": "Lean MERN stack starter template with Vite, React, Express, Mongoose, native fetch, CSS Modules, and Vitest.",
+  "description": "CoverMyPaw full-stack MERN crowdfunding application for verified veterinary medical bills.",
   "scripts": {
-    "dev": "concurrently -n API,WEB -c cyan,magenta \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
-    "dev:server": "npm --prefix server run dev",
-    "dev:client": "npm --prefix client run dev",
-    "build": "npm --prefix client run build",
-    "start": "npm --prefix server run start",
-    "test": "npm --prefix client run test",
-    "format": "prettier --write \"**/*.{js,jsx,css,json,md}\""
+    "dev": "concurrently -n API,WEB -c cyan,magenta \"npm run dev -w cover-my-paw-server\" \"npm run dev -w cover-my-paw-client\"",
+    "dev:server": "npm run dev -w cover-my-paw-server",
+    "dev:client": "npm run dev -w cover-my-paw-client",
+    "build": "npm run build -w cover-my-paw-client",
+    "start": "npm run start -w cover-my-paw-server",
+    "test": "npm run test -w cover-my-paw-client",
+    "format": "prettier --write \"**/*.{js,jsx,css,json,md}\"",
+    "install:all": "npm install --workspaces --include-workspace-root",
+    "clean": "rimraf node_modules client/node_modules server/node_modules client/dist",
+    "clean:all": "rimraf node_modules client/node_modules server/node_modules client/dist package-lock.json client/package-lock.json server/package-lock.json",
+    "reinstall": "npm run clean && npm run install:all"
   },
   "devDependencies": {
     "concurrently": "^9.1.0",
-    "prettier": "^3.4.2"
+    "prettier": "^3.4.2",
+    "rimraf": "^6.0.1"
+  },
+  "allowScripts": {
+    "core-js": true,
+    "esbuild": true
   }
 }
