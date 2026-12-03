@@ -1,30 +1,71 @@
+/* ==========================================================================
+   CoverMyPaw — Design Tokens & Custom Properties
+   "Because no pet should wait on a bill."
+   ========================================================================== */
+
 :root {
-  /* Colors */
-  --color-bg: #f8fafc;
-  --color-surface: #ffffff;
-  --color-border: #e2e8f0;
-  --color-text: #0f172a;
-  --color-text-muted: #475569;
-  --color-primary: #2563eb;
-  --color-primary-hover: #1d4ed8;
-  --color-success: #16a34a;
-  --color-danger: #dc2626;
+  /* Brand Identity Colors */
+  --color-navy: #1B365D;             /* Primary Brand: Header, navigation, dominant titles */
+  --color-navy-dark: #12243E;        /* Dark Navy: Active/pressed header states, footer */
+  --color-navy-light: #2A4D7E;       /* Light Navy: Subtle accents */
+  --color-paw-orange: #EA580C;       /* Primary Action: CTAs, progress fills, key highlights */
+  --color-paw-orange-hover: #C2410C; /* Hover state for primary buttons */
+  --color-paw-orange-light: #FFF7ED; /* Light tinted background for alerts/active cards */
 
-  /* Typography */
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  /* Semantic Status Colors */
+  --color-emerald: #16A34A;          /* Verified status, success toasts, funded indicators */
+  --color-emerald-bg: #ECFDF5;       /* Background for verified clinic badges */
+  --color-emerald-border: #A7F3D0;   /* Border for verified cards */
+  --color-red: #DC2626;              /* Critical urgency tag (e.g. 48h emergency surgery) */
+  --color-red-bg: #FEF2F2;          /* Light red alert fill */
+  --color-red-border: #FECACA;       /* Red error border */
+  --color-amber: #D97706;            /* Pending verification, review notices */
+  --color-amber-bg: #FFFBEB;         /* Amber alert background */
 
-  /* Spacing & Radii */
-  --radius-sm: 4px;
+  /* Neutrals & Surfaces */
+  --color-bg-canvas: #F8FAFC;        /* Body background canvas */
+  --color-surface: #FFFFFF;          /* Card containers, modal overlays, clean surfaces */
+  --color-surface-subtle: #F1F5F9;   /* Inner containers, dropzones, code blocks */
+  --color-border: #CBD5E1;           /* Default card borders and input outlines */
+  --color-border-subtle: #E2E8F0;    /* Divider lines, table borders */
+
+  /* Typography Colors */
+  --color-text-main: #0F172A;        /* High-contrast body and primary headlines */
+  --color-text-muted: #64748B;       /* Secondary details, timestamps, helper descriptions */
+  --color-text-subtle: #94A3B8;      /* Placeholder text, disabled labels */
+  --color-text-inverse: #FFFFFF;     /* White text on dark navy or paw orange */
+
+  /* Typography Scale */
+  --font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --text-xs: 0.75rem;     /* 12px */
+  --text-sm: 0.875rem;    /* 14px */
+  --text-base: 1rem;      /* 16px */
+  --text-lg: 1.125rem;    /* 18px */
+  --text-xl: 1.25rem;     /* 20px */
+  --text-2xl: 1.5rem;     /* 24px */
+  --text-3xl: 1.875rem;   /* 30px */
+
+  /* Border Radii */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
   --radius-md: 8px;
   --radius-lg: 12px;
-  --space-xs: 0.25rem;
-  --space-sm: 0.5rem;
-  --space-md: 1rem;
-  --space-lg: 1.5rem;
-  --space-xl: 2rem;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
 
-  /* Shadows & Transitions */
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
-  --transition-fast: 150ms ease;
+  /* Shadows (Elevation) */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+
+  /* Transitions & Animation */
+  --transition-fast: 150ms ease-in-out;
+  --transition-normal: 250ms ease-in-out;
+
+  /* Layout Constraints */
+  --container-max-width: 1280px;
+  --navbar-height: 64px;
 }

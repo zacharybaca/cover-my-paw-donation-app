@@ -1,154 +1,10 @@
 /* ==========================================================================
-   CoverMyPaw — Global Design System & Stylesheet
-   "Because no pet should wait on a bill."
+   CoverMyPaw — Global Layout & Shared Component Styles
+   Depends on: ./styles/variables.css and ./styles/reset.css
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. CSS Custom Properties / Design Tokens (:root)
-   -------------------------------------------------------------------------- */
-:root {
-  /* Brand Identity Colors */
-  --color-navy: #1B365D;             /* Primary Brand: Header, navigation, dominant titles */
-  --color-navy-dark: #12243E;        /* Dark Navy: Active/pressed header states, footer */
-  --color-navy-light: #2A4D7E;       /* Light Navy: Subtle accents */
-  --color-paw-orange: #EA580C;       /* Primary Action: CTAs, progress fills, key highlights */
-  --color-paw-orange-hover: #C2410C; /* Hover state for primary buttons */
-  --color-paw-orange-light: #FFF7ED; /* Light tinted background for alerts/active cards */
-
-  /* Semantic Status Colors */
-  --color-emerald: #16A34A;          /* Verified status, success toasts, funded indicators */
-  --color-emerald-bg: #ECFDF5;       /* Background for verified clinic badges */
-  --color-emerald-border: #A7F3D0;   /* Border for verified cards */
-  --color-red: #DC2626;              /* Critical urgency tag (e.g. 48h emergency surgery) */
-  --color-red-bg: #FEF2F2;          /* Light red alert fill */
-  --color-red-border: #FECACA;       /* Red error border */
-  --color-amber: #D97706;            /* Pending verification, review notices */
-  --color-amber-bg: #FFFBEB;         /* Amber alert background */
-
-  /* Neutrals & Surfaces */
-  --color-bg-canvas: #F8FAFC;        /* Body background canvas */
-  --color-surface: #FFFFFF;          /* Card containers, modal overlays, clean surfaces */
-  --color-surface-subtle: #F1F5F9;   /* Inner containers, dropzones, code blocks */
-  --color-border: #CBD5E1;           /* Default card borders and input outlines */
-  --color-border-subtle: #E2E8F0;    /* Divider lines, table borders */
-
-  /* Typography Colors */
-  --color-text-main: #0F172A;        /* High-contrast body and primary headlines */
-  --color-text-muted: #64748B;       /* Secondary details, timestamps, helper descriptions */
-  --color-text-subtle: #94A3B8;      /* Placeholder text, disabled labels */
-  --color-text-inverse: #FFFFFF;     /* White text on dark navy or paw orange */
-
-  /* Typography Scale */
-  --font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-
-  --text-xs: 0.75rem;     /* 12px */
-  --text-sm: 0.875rem;    /* 14px */
-  --text-base: 1rem;      /* 16px */
-  --text-lg: 1.125rem;    /* 18px */
-  --text-xl: 1.25rem;     /* 20px */
-  --text-2xl: 1.5rem;     /* 24px */
-  --text-3xl: 1.875rem;   /* 30px */
-
-  /* Border Radii */
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
-  --radius-full: 9999px;
-
-  /* Shadows (Elevation) */
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-
-  /* Transitions & Animation */
-  --transition-fast: 150ms ease-in-out;
-  --transition-normal: 250ms ease-in-out;
-
-  /* Layout Constraints */
-  --container-max-width: 1280px;
-  --navbar-height: 64px;
-}
-
-/* --------------------------------------------------------------------------
-   2. Modern Reset & Base HTML Elements
-   -------------------------------------------------------------------------- */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  font-size: 16px;
-  scroll-behavior: smooth;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-body {
-  font-family: var(--font-family-base);
-  background-color: var(--color-bg-canvas);
-  color: var(--color-text-main);
-  line-height: 1.5;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-#root {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-}
-
-/* Images & Media */
-img,
-svg,
-video {
-  display: block;
-  max-width: 100%;
-  height: auto;
-}
-
-/* Typography Defaults */
-h1, h2, h3, h4, h5, h6 {
-  color: var(--color-navy);
-  font-weight: 700;
-  line-height: 1.25;
-  margin-bottom: 0.5rem;
-}
-
-h1 { font-size: var(--text-3xl); }
-h2 { font-size: var(--text-2xl); }
-h3 { font-size: var(--text-xl); }
-h4 { font-size: var(--text-lg); }
-
-p {
-  margin-bottom: 1rem;
-}
-
-p:last-child {
-  margin-bottom: 0;
-}
-
-a {
-  color: var(--color-paw-orange);
-  text-decoration: none;
-  transition: color var(--transition-fast);
-}
-
-a:hover {
-  color: var(--color-paw-orange-hover);
-}
-
-/* --------------------------------------------------------------------------
-   3. Layout Containers & Grid System
+1. Layout Containers, Navbar, Footer & Grid System
    -------------------------------------------------------------------------- */
 .container {
   width: 100%;
@@ -173,10 +29,29 @@ a:hover {
   }
 }
 
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--navbar-height);
+  background-color: var(--color-navy);
+  color: var(--color-text-inverse);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+}
+
 .main-content {
   flex: 1;
   padding-top: 1.5rem;
   padding-bottom: 3rem;
+}
+
+.footer {
+  background-color: var(--color-navy-dark);
+  color: var(--color-text-inverse);
+  padding: 2.5rem 0;
+  margin-top: auto;
 }
 
 /* Responsive Component Grids */
@@ -199,7 +74,7 @@ a:hover {
 }
 
 /* --------------------------------------------------------------------------
-   4. Reusable Buttons (.btn)
+2. Reusable Buttons (.btn)
    -------------------------------------------------------------------------- */
 .btn {
   display: inline-flex;
@@ -219,11 +94,11 @@ a:hover {
   user-select: none;
 }
 
-.btn:hover {
+.btn:hover:not(:disabled) {
   transform: translateY(-1px);
 }
 
-.btn:active {
+.btn:active:not(:disabled) {
   transform: translateY(0);
 }
 
@@ -295,7 +170,7 @@ a:hover {
 }
 
 /* --------------------------------------------------------------------------
-   5. Status Badges & Pills (.badge)
+3. Status Badges & Pills (.badge)
    -------------------------------------------------------------------------- */
 .badge {
   display: inline-flex;
@@ -333,7 +208,7 @@ a:hover {
 }
 
 /* --------------------------------------------------------------------------
-   6. Form Controls & Inputs
+4. Form Controls, Inputs & File Dropzone
    -------------------------------------------------------------------------- */
 .form-group {
   margin-bottom: 1.25rem;
@@ -388,8 +263,30 @@ a:hover {
   margin-top: 0.35rem;
 }
 
+/* Veterinary Bill Drag-and-Drop Zone */
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.5rem;
+  padding: 2rem 1.5rem;
+  background-color: var(--color-surface-subtle);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.dropzone:hover,
+.dropzone--active {
+  border-color: var(--color-paw-orange);
+  background-color: var(--color-paw-orange-light);
+}
+
 /* --------------------------------------------------------------------------
-   7. Card & Progress Bar Foundations
+5. Card & Progress Bar Foundations
    -------------------------------------------------------------------------- */
 .card {
   background-color: var(--color-surface);
@@ -423,7 +320,7 @@ a:hover {
 }
 
 /* --------------------------------------------------------------------------
-   8. Modal Dialog Overlay
+6. Modal Dialog Overlay
    -------------------------------------------------------------------------- */
 .modal-backdrop {
   position: fixed;
@@ -449,6 +346,18 @@ a:hover {
   animation: modalFadeIn var(--transition-normal);
 }
 
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.modal-body {
+  padding: 1.5rem;
+}
+
 @keyframes modalFadeIn {
   from {
     opacity: 0;
@@ -457,5 +366,67 @@ a:hover {
   to {
     opacity: 1;
     transform: scale(1) translateY(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+7. Toast Notification System (ToastContext)
+   -------------------------------------------------------------------------- */
+.toast-container {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 380px;
+  width: calc(100% - 3rem);
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  background-color: var(--color-surface);
+  color: var(--color-text-main);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  border-left: 4px solid var(--color-navy);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  animation: toastSlideIn var(--transition-fast);
+}
+
+.toast--success {
+  border-left-color: var(--color-emerald);
+  background-color: var(--color-emerald-bg);
+  color: #065F46;
+}
+
+.toast--error {
+  border-left-color: var(--color-red);
+  background-color: var(--color-red-bg);
+  color: #991B1B;
+}
+
+.toast--warning {
+  border-left-color: var(--color-amber);
+  background-color: var(--color-amber-bg);
+  color: #92400E;
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
 }
