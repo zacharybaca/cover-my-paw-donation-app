@@ -1,34 +1,27 @@
-import { useEffect, useState } from 'react';
-import { api } from './services/api';
-import styles from './App.module.css';
+import React from 'react';
+import { Routes, Route, Navigate } from 'react-router-dom';
+import Home from './components/Pages/Home/Home';
+import Login from './components/Pages/Login/Login';
 
-export default function App() {
-  const [apiStatus, setApiStatus] = useState('Checking API...');
-
-  useEffect(() => {
-    let active = true;
-
-    api
-      .get('/health')
-      .then((res) => {
-        if (active) setApiStatus(`API status: ${res.status}`);
-      })
-      .catch(() => {
-        if (active) setApiStatus('API offline');
-      });
-
-    return () => {
-      active = false;
-    };
-  }, []);
-
+function App() {
   return (
-    <main className={styles.container}>
-      <section className={styles.card}>
-        <h1 className={styles.title}>MERN Starter</h1>
-        <p className={styles.subtitle}>Clean slate. Ready to build.</p>
-        <p className={styles.status}>{apiStatus}</p>
-      </section>
-    </main>
+    <Routes>
+      {/* Public Routes */}
+      <Route path="/" element={<Home />} />
+      <Route path="/login" element={<Login />} />
+
+      {/* Protected Dashboard Views inside Persistent Layout */}
+      <Route element={<DashboardLayout />}>
+        {/* Subscriber Self-Service */}
+        <Route element={<RoleRoute allowedRoles={['Subscriber']} />}>
+          <Route path="/subscriber" element={<SubscriberDashboard />} />
+        </Route>
+
+        {/* Wildcard Fallback */}
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Route>
+    </Routes>
   );
 }
+
+export default App;
