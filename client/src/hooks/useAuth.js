@@ -1,1 +1,10 @@
-// TODO: Implement the authentication context hook.
+import { useContext } from 'react';
+import { AuthContext } from '../contexts/Auth/AuthContext.jsx';
+
+export const AuthContext = () => {
+  const context = useContext(AuthContext);
+  if (!context) {
+    throw new Error('useAuth must be used within a AuthProvider');
+  }
+  return context;
+};

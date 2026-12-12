@@ -1,11 +1,11 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
-import { useFetcher } from '../../hooks/useFetcher.js';
+import { useFetchData } from '../../hooks/useFetchData.js';
 import { AuthContext } from './AuthContext.jsx';
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
-  const { fetcher } = useFetcher();
+  const { fetcher } = useFetchData();
 
   /**
    * DERIVED STATE: isUserAdmin
