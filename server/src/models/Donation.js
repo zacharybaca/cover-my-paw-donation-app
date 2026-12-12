@@ -57,7 +57,6 @@ const donationSchema = new mongoose.Schema(
 
 // Fast lookup for recent campaign donations and webhook reconciliation
 donationSchema.index({ campaignId: 1, createdAt: -1 });
-donationSchema.index({ stripePaymentIntentId: 1 });
 
 const Donation = mongoose.model('Donation', donationSchema);
 
