@@ -23,7 +23,7 @@ function App() {
         </Route>
         {/* Admin Panel */}
         <Route element={<RoleRoute allowedRoles={['Admin']} />}>
-          <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/admin" element={<AdminLayout />} />
         </Route>
         {/* Wildcard Fallback */}
         <Route path="*" element={<Navigate to="/" replace />} />
