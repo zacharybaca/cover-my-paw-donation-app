@@ -1,0 +1,32 @@
+/* src/components/CampaignCard.css */
+.campaign-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.campaign-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.campaign-card__title {
+  color: var(--color-navy);
+  font-size: var(--text-xl);
+}
+
+.campaign-card__meta {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.campaign-card__cta {
+  background-color: var(--color-paw-orange);
+  color: var(--color-text-inverse);
+  border-radius: var(--radius-md);
+}
+
+.campaign-card__cta:hover {
+  background-color: var(--color-paw-orange-hover);
+}
