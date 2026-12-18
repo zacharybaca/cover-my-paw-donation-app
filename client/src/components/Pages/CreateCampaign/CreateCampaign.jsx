@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import api from '../services/api';
 import { useToast } from '../hooks/useToast';
 import ReceiptUploader from '../components/ReceiptUploader';
-import './CreateCampaign.css';
+import './create-campaign.css';
 
 const STEPS = [
   { num: 1, label: 'Pet Identity' },

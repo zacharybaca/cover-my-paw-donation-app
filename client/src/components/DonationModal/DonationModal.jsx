@@ -4,7 +4,7 @@ import { Lock, X } from 'lucide-react';
 import { getStripe } from '../services/stripe';
 import api from '../services/api';
 import { useToast } from '../hooks/useToast';
-import './DonationModal.css';
+import './donation-modal.css';
 
 const TIER_AMOUNTS = [2, 9, 10];
 

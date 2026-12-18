@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { X, ZoomIn, ZoomOut, ExternalLink } from 'lucide-react';
-import './ReceiptModal.css';
+import './receipt-modal.css';
 
 export default function ReceiptModal({ verification, onClose }) {
   const [zoom, setZoom] = useState(1);

@@ -6,7 +6,7 @@ import { useToast } from '../hooks/useToast';
 import ProgressBar from '../components/ProgressBar';
 import DonationModal from '../components/DonationModal';
 import ReceiptModal from '../components/ReceiptModal';
-import './CampaignDetail.css';
+import './campaign-detail.css';
 
 export default function CampaignDetail() {
   const { id } = useParams();

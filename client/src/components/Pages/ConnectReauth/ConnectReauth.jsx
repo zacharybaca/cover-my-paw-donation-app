@@ -3,7 +3,7 @@ import { AlertTriangle } from 'lucide-react';
 import api from '../services/api';
 import { useAuth } from '../hooks/useAuth';
 import { useToast } from '../hooks/useToast';
-import './ConnectPages.css';
+import '../connect-pages.css';
 
 export default function ConnectReauth() {
   const { user } = useAuth();

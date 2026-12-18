@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ShieldCheck, AlertTriangle } from 'lucide-react';
 import ProgressBar from './ProgressBar';
-import './CampaignCard.css';
+import './campaign-card.css';
 
 export default function CampaignCard({ campaign }) {
   const {

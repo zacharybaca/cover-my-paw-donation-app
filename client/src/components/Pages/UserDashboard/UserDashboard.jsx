@@ -5,7 +5,7 @@ import api from '../services/api';
 import { useAuth } from '../hooks/useAuth';
 import { useToast } from '../hooks/useToast';
 import ProgressBar from '../components/ProgressBar';
-import './UserDashboard.css';
+import './user-dashboard.css';
 
 export default function UserDashboard() {
   const { user } = useAuth();

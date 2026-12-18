@@ -2,7 +2,7 @@ import { useEffect, useState, useCallback } from 'react';
 import { CheckCircle, XCircle, Phone } from 'lucide-react';
 import api from '../services/api';
 import { useToast } from '../hooks/useToast';
-import './AdminPortal.css';
+import './admin-portal.css';
 
 export default function AdminPortal() {
   const { showToast } = useToast();

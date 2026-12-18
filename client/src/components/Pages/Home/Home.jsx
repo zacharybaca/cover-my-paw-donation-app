@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ShieldCheck, HeartHandshake, FileCheck2 } from 'lucide-react';
 import api from '../services/api';
 import CampaignCard from '../components/CampaignCard';
-import './Home.css';
+import './home.css';
 
 export default function Home() {
   const [campaigns, setCampaigns] = useState([]);

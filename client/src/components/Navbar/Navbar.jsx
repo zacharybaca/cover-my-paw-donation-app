@@ -4,7 +4,7 @@ import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { Menu, X, Plus, LogOut, LayoutDashboard, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { useToast } from '../hooks/useToast';
-import './Navbar.css';
+import './nav-bar.css';
 
 export default function Navbar() {
   const { user, isAuthenticated, logout } = useAuth();
