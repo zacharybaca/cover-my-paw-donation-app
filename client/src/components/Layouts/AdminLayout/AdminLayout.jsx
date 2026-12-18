@@ -1,1 +1,13 @@
-// TODO: Implement the administrator page layout.
+import { Outlet } from 'react-router-dom';
+import Navbar from '../components/Navbar';
+
+export default function AdminLayout() {
+  return (
+    <>
+      <Navbar />
+      <main className="admin-shell">
+        <Outlet />
+      </main>
+    </>
+  );
+}

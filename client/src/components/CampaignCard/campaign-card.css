@@ -1,32 +1,90 @@
-/* src/components/CampaignCard.css */
 .campaign-card {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
 }
 
-.campaign-card:hover {
-  box-shadow: var(--shadow-md);
+.campaign-card__media {
+  position: relative;
+  width: 100%;
+  height: 192px;
+  background-color: var(--color-border);
+  overflow: hidden;
+}
+
+.campaign-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.campaign-card__placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  font-weight: 700;
+}
+
+.campaign-card__species {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  text-transform: capitalize;
+}
+
+.campaign-card__body {
+  padding: 1.125rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.campaign-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
 }
 
 .campaign-card__title {
+  font-size: var(--text-lg);
   color: var(--color-navy);
-  font-size: var(--text-xl);
+  margin-bottom: 0.25rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-.campaign-card__meta {
+.campaign-card__clinic {
+  font-size: var(--text-xs);
   color: var(--color-text-muted);
+  margin-bottom: 1rem;
+}
+
+.campaign-card__progress {
+  margin-top: auto;
+  margin-bottom: 1rem;
+}
+
+.campaign-card__amounts {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
   font-size: var(--text-sm);
 }
 
-.campaign-card__cta {
-  background-color: var(--color-paw-orange);
-  color: var(--color-text-inverse);
-  border-radius: var(--radius-md);
+.campaign-card__amounts strong {
+  color: var(--color-navy);
+  font-size: var(--text-base);
 }
 
-.campaign-card__cta:hover {
-  background-color: var(--color-paw-orange-hover);
+.campaign-card__amounts span {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
 }

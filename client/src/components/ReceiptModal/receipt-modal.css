@@ -1,0 +1,60 @@
+.receipt-modal {
+  max-width: 720px;
+}
+
+.receipt-modal__header h3 {
+  margin-bottom: 0.15rem;
+}
+
+.receipt-modal__meta {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.receipt-modal__close {
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  padding: 0.25rem;
+}
+
+.receipt-modal__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.receipt-modal__viewer {
+  background-color: var(--color-text-main);
+  border-radius: var(--radius-md);
+  height: 420px;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.receipt-modal__iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background-color: var(--color-surface);
+}
+
+.receipt-modal__img {
+  max-height: 100%;
+  transform-origin: center;
+  transition: transform var(--transition-fast);
+}
+
+.receipt-modal__footer {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: flex-end;
+}
