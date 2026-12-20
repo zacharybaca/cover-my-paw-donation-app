@@ -1,4 +1,4 @@
-import { ToastProvider } from './Toast/ToastProvider'; 
+import { ToastProvider } from './Toast/ToastProvider';
 import { FetchDataProvider } from './FetchData/FetchDataProvider';
 import { AuthProvider } from './Auth/AuthProvider';
 

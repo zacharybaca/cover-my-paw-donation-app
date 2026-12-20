@@ -1,10 +1,16 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
+import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
 import apiRoutes from './routes/index.js';
+import authRoutes from './routes/authRoutes.js';
+import campaignRoutes from './routes/campaignRoutes.js';
+import donationRoutes from './routes/donationRoutes.js';
+import webhookRoutes from './routes/webhookRoutes.js';
+import adminRoutes from './routes/adminRoutes.js';
 import { notFound } from './middleware/notFound.js';
 import { errorHandler } from './middleware/errorHandler.js';
 
@@ -21,7 +27,9 @@ app.use(
     credentials: true,
   })
 );
+app.use('/api/webhooks', webhookRoutes);
 app.use(express.json({ limit: '1mb' }));
+app.use(cookieParser(process.env.COOKIE_SECRET));
 app.use(express.urlencoded({ extended: true }));
 
 if (process.env.NODE_ENV === 'development') {
@@ -30,7 +38,10 @@ if (process.env.NODE_ENV === 'development') {
 
 // API routes
 app.use('/api', apiRoutes);
-
+app.use('/api/auth', authRoutes);
+app.use('/api/campaigns', campaignRoutes);
+app.use('/api/donations', donationRoutes);
+app.use('/api/admin', adminRoutes);
 // Serve Vite production build when deployed as a single service (e.g. Render)
 if (process.env.NODE_ENV === 'production') {
   const clientDistPath = path.resolve(__dirname, '../../client/dist');
