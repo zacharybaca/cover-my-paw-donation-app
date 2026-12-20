@@ -1,23 +1,23 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
-import MainLayout from './layouts/MainLayout/MainLayout';
-import AdminLayout from './layouts/AdminLayout/AdminLayout';
+import MainLayout from './components/Layouts/MainLayout/MainLayout';
+import AdminLayout from './components/Layouts/AdminLayout/AdminLayout';
 import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute';
 
 // Public & Auth Pages
-import Home from './pages/Home/Home';
-import Explore from './pages/Explore/Explore';
-import CampaignDetail from './pages/CampaignDetail/CampaignDetail';
-import Login from './pages/Login/Login';
-import Register from './pages/Register/Register';
+import Home from './components/Pages/Home/Home';
+import Explore from './components/Pages/Explore/Explore';
+import CampaignDetail from './components/Pages/CampaignDetail/CampaignDetail';
+import Login from './components/Pages/Login/Login';
+import Register from './components/Pages/Register/Register';
 
 // Protected User & Pet Owner Pages
-import CreateCampaign from './pages/CreateCampaign/CreateCampaign';
-import UserDashboard from './pages/UserDashboard/UserDashboard';
-import ConnectReturn from './pages/ConnectReturn/ConnectReturn';
-import ConnectReauth from './pages/ConnectReauth/ConnectReauth';
+import CreateCampaign from './components/Pages/CreateCampaign/CreateCampaign';
+import UserDashboard from './components/Pages/UserDashboard/UserDashboard';
+import ConnectReturn from './components/Pages/ConnectReturn/ConnectReturn';
+import ConnectReauth from './components/Pages/ConnectReauth/ConnectReauth';
 
 // Admin Moderation Page
-import AdminPortal from './pages/AdminPortal/AdminPortal';
+import AdminPortal from './components/Pages/AdminPortal/AdminPortal';
 
 export default function App() {
   return (

@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import api from '../services/api';
-import { useToast } from '../hooks/useToast';
-import ReceiptUploader from '../components/ReceiptUploader';
+import api from '../../../services/api';
+import { useToast } from '../../../hooks/useToast';
+import ReceiptUploader from '../../ReceiptUploader/ReceiptUploader';
 import './create-campaign.css';
 
 const STEPS = [

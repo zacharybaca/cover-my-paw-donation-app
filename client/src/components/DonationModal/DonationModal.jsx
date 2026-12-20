@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Elements, PaymentElement, useStripe, useElements } from '@stripe/react-stripe-js';
 import { Lock, X } from 'lucide-react';
-import { getStripe } from '../services/stripe';
-import api from '../services/api';
-import { useToast } from '../hooks/useToast';
+import { getStripe } from '../../services/stripe';
+import api from '../../services/api';
+import { useToast } from '../../hooks/useToast';
 import './donation-modal.css';
 
 const TIER_AMOUNTS = [2, 9, 10];

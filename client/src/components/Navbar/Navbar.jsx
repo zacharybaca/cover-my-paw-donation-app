@@ -2,8 +2,8 @@
 import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { Menu, X, Plus, LogOut, LayoutDashboard, ShieldCheck } from 'lucide-react';
-import { useAuth } from '../hooks/useAuth';
-import { useToast } from '../hooks/useToast';
+import { useAuth } from '../../hooks/useAuth';
+import { useToast } from '../../hooks/useToast';
 import './nav-bar.css';
 
 export default function Navbar() {
@@ -13,9 +13,7 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
-  const initials = user
-    ? `${user.firstName?. || ''}${user.lastName?. || ''}`.toUpperCase() || 'U'
-    : '';
+  const initials = user ? `${user.firstName || ''}${user.lastName || ''}`.toUpperCase() || 'U' : '';
 
   const handleLogout = async () => {
     await logout();
@@ -29,7 +27,9 @@ export default function Navbar() {
     <header className="navbar">
       <div className="container navbar__inner">
         <Link to="/" className="navbar__brand" onClick={() => setMobileOpen(false)}>
-          <span className="navbar__logo-badge" aria-hidden="true">🐾</span>
+          <span className="navbar__logo-badge" aria-hidden="true">
+            🐾
+          </span>
           <div className="navbar__brand-text">
             <span className="navbar__title">CoverMyPaw</span>
             <span className="navbar__tagline">Because no pet should wait on a bill</span>
@@ -43,10 +43,7 @@ export default function Navbar() {
           >
             Explore
           </NavLink>
-          <NavLink
-            to="/explore?urgency=critical"
-            className="navbar__link"
-          >
+          <NavLink to="/explore?urgency=critical" className="navbar__link">
             Urgent Cases
           </NavLink>
           {user?.role === 'admin' && (
@@ -114,8 +111,12 @@ export default function Navbar() {
             </div>
           ) : (
             <div className="navbar__auth-links">
-              <Link to="/login" className="navbar__link">Sign In</Link>
-              <Link to="/register" className="btn btn--outline navbar__register-btn">Register</Link>
+              <Link to="/login" className="navbar__link">
+                Sign In
+              </Link>
+              <Link to="/register" className="btn btn--outline navbar__register-btn">
+                Register
+              </Link>
             </div>
           )}
 
@@ -135,16 +136,28 @@ export default function Navbar() {
           <Link to="/explore" className="navbar__mobile-link" onClick={() => setMobileOpen(false)}>
             Explore Campaigns
           </Link>
-          <Link to="/create-campaign" className="navbar__mobile-link" onClick={() => setMobileOpen(false)}>
+          <Link
+            to="/create-campaign"
+            className="navbar__mobile-link"
+            onClick={() => setMobileOpen(false)}
+          >
             Start Campaign
           </Link>
           {isAuthenticated ? (
             <>
-              <Link to="/dashboard" className="navbar__mobile-link" onClick={() => setMobileOpen(false)}>
+              <Link
+                to="/dashboard"
+                className="navbar__mobile-link"
+                onClick={() => setMobileOpen(false)}
+              >
                 My Dashboard
               </Link>
               {user?.role === 'admin' && (
-                <Link to="/admin" className="navbar__mobile-link" onClick={() => setMobileOpen(false)}>
+                <Link
+                  to="/admin"
+                  className="navbar__mobile-link"
+                  onClick={() => setMobileOpen(false)}
+                >
                   Admin Portal
                 </Link>
               )}
@@ -154,10 +167,18 @@ export default function Navbar() {
             </>
           ) : (
             <>
-              <Link to="/login" className="navbar__mobile-link" onClick={() => setMobileOpen(false)}>
+              <Link
+                to="/login"
+                className="navbar__mobile-link"
+                onClick={() => setMobileOpen(false)}
+              >
                 Sign In
               </Link>
-              <Link to="/register" className="navbar__mobile-link" onClick={() => setMobileOpen(false)}>
+              <Link
+                to="/register"
+                className="navbar__mobile-link"
+                onClick={() => setMobileOpen(false)}
+              >
                 Register
               </Link>
             </>

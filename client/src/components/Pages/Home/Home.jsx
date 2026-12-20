@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ShieldCheck, HeartHandshake, FileCheck2 } from 'lucide-react';
-import api from '../services/api';
-import CampaignCard from '../components/CampaignCard';
+import api from '../../../services/api';
+import CampaignCard from '../../CampaignCard/CampaignCard';
 import './home.css';
 
 export default function Home() {

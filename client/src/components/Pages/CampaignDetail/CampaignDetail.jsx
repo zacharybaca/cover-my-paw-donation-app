@@ -1,11 +1,11 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useParams } from 'react-router-dom';
 import { ShieldCheck, Phone, MapPin, FileText, Share2 } from 'lucide-react';
-import api from '../services/api';
-import { useToast } from '../hooks/useToast';
-import ProgressBar from '../components/ProgressBar';
-import DonationModal from '../components/DonationModal';
-import ReceiptModal from '../components/ReceiptModal';
+import api from '../../../services/api';
+import { useToast } from '../../../hooks/useToast';
+import ProgressBar from '../../ProgressBar/ProgressBar';
+import DonationModal from '../../DonationModal/DonationModal';
+import ReceiptModal from '../../ReceiptModal/ReceiptModal';
 import './campaign-detail.css';
 
 export default function CampaignDetail() {

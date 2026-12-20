@@ -32,7 +32,7 @@ export default function ReceiptUploader({ onFileSelected, isUploading = false })
   const handleDrop = (e) => {
     e.preventDefault();
     setIsDragOver(false);
-    validateAndSet(e.dataTransfer.files?.);
+    validateAndSet(e.dataTransfer.files?[0] : null);
   };
 
   const handleClear = () => {
@@ -68,7 +68,7 @@ export default function ReceiptUploader({ onFileSelected, isUploading = false })
             type="file"
             accept=".pdf,.jpg,.jpeg,.png"
             className="receipt-uploader__input"
-            onChange={(e) => validateAndSet(e.target.files?.)}
+            onChange={(e) => validateAndSet(e.target.files?[0] : null)}
             disabled={isUploading}
           />
         </div>

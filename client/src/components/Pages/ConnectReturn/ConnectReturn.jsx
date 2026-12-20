@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CheckCircle2, Clock } from 'lucide-react';
-import api from '../services/api';
+import api from '../../../services/api';
 import '../connect-pages.css';
 
 export default function ConnectReturn() {

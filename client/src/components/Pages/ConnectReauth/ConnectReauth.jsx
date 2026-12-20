@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { AlertTriangle } from 'lucide-react';
-import api from '../services/api';
-import { useAuth } from '../hooks/useAuth';
-import { useToast } from '../hooks/useToast';
+import api from '../../../services/api';
+import { useAuth } from '../../../hooks/useAuth';
+import { useToast } from '../../../hooks/useToast';
 import '../connect-pages.css';
 
 export default function ConnectReauth() {

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Search } from 'lucide-react';
-import api from '../services/api';
-import CampaignCard from '../components/CampaignCard';
+import api from '../../../services/api';
+import CampaignCard from '../../CampaignCard/CampaignCard';
 import './explore.css';
 
 const SPECIES_FILTERS = [

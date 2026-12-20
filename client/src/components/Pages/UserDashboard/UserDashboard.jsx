@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Plus, ExternalLink, AlertCircle } from 'lucide-react';
-import api from '../services/api';
-import { useAuth } from '../hooks/useAuth';
-import { useToast } from '../hooks/useToast';
-import ProgressBar from '../components/ProgressBar';
+import api from '../../../services/api';
+import { useAuth } from '../../../hooks/useAuth';
+import { useToast } from '../../../hooks/useToast';
+import ProgressBar from '../../ProgressBar/ProgressBar';
 import './user-dashboard.css';
 
 export default function UserDashboard() {
